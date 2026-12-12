@@ -1,0 +1,14 @@
+services:
+  localpaste:
+    build: .
+    image: localpaste-localpaste:latest
+    container_name: localpaste-localpaste
+    restart: unless-stopped
+    ports:
+      - "8420:8420"
+    environment:
+      - PORT=8420
+      - HOST=0.0.0.0
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
